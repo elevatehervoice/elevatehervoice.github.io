@@ -10,6 +10,7 @@
 <meta property="og:image" content="img/emblem.jpg">
 <meta name="theme-color" content="#0c000a">
 <link rel="icon" href="img/lotus.jpg">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -93,8 +94,9 @@ header{position:sticky;top:0;z-index:30;background:rgba(12,0,10,.94);backdrop-fi
 }
 
 /* routing */
-main>section[data-page]{display:none}
-main>section[data-page].on{display:block}
+.js main>section[data-page]{display:none}
+.js main>section[data-page].on{display:block}
+.center .btns,.center .socials{justify-content:center}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:
@@ -218,9 +220,9 @@ footer .hint{color:#7fae95}
 
 <header>
   <div class="bar">
-    <a class="brand" href="#home" aria-label="ElevateHER Voice Studios, home">
-      <img src="img/lotus.jpg" alt="">
-      <span>Elevate<b>HER</b> Voice<small>Studios</small></span>
+    <a class="brand" href="#home">
+      <img src="img/lotus.jpg" alt="ElevateHER Voice Studios lotus logo">
+      <span>Elevate<b>HER</b> Voice <small>Studios</small></span>
     </a>
     <button class="menu" id="menu" aria-expanded="false" aria-controls="nav"><i></i>Menu</button>
     <nav id="nav" aria-label="Pages">
@@ -252,7 +254,7 @@ footer .hint{color:#7fae95}
 
   <div class="ivory band mission center">
     <div class="wrap">
-      <div class="lotus-mark"><img src="img/lotus.jpg" alt=""></div>
+      <div class="lotus-mark"><img src="img/lotus.jpg" alt="Lotus emblem from the ElevateHER Voice Studios logo"></div>
       <p class="eyebrow">Our mission</p>
       <blockquote>
         <strong>ElevateHER Voice Studios exists to bring people back to their own voice.</strong> Through music, community and creative work, we make space for singing as healing, for the joy of it, not the pressure. Everything we make, from classes to songs to what comes next, is about showing up as you are, giving what you've got, and knowing there's always room to grow.
@@ -293,9 +295,8 @@ footer .hint{color:#7fae95}
     </div>
   </div>
 
-  <div class="band black">
-    <div class="wrap split">
-      <div class="portrait"><img src="img/leesh.jpg" alt="Portrait of Leesh"></div>
+  <div class="band black center">
+    <div class="wrap narrow">
       <div>
         <p class="eyebrow">Meet the founder</p>
         <h2>Hi, I'm Leesh.</h2>
@@ -310,7 +311,7 @@ footer .hint{color:#7fae95}
 <section data-page="about">
   <div class="hero band">
     <div class="wrap split">
-      <div class="portrait"><img src="img/leesh.jpg" alt="Portrait of Leesh"></div>
+      <div class="portrait"><img src="img/leesh.jpg" alt="Portrait of Leesh, singer and founder of ElevateHER Voice Studios, with a full moon and red roses behind her"></div>
       <div>
         <p class="eyebrow">About</p>
         <h1>Leesh</h1>
@@ -363,21 +364,31 @@ footer .hint{color:#7fae95}
       <p class="eyebrow">Music</p>
       <h1 style="margin-inline:0">Songs by Leesh</h1>
       <p class="lead" style="margin-inline:0">R&amp;B soul about love, losing yourself, and finding your way back. New music is on the way.</p>
-      <div class="socials" id="music-links"></div>
+      <div class="socials">
+        <!-- SOCIAL LINKS: to add an account (a new YouTube, a Green Room page...), copy one line,
+             change the name and the link. To remove one, delete its line. -->
+        <a href="https://open.spotify.com/artist/6JE0Kt6jrGrx7h9U7cd7um" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://www.youtube.com/@aliciasaffold" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/elevate.hervoice" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@elevate.hervoice" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.threads.net/@the.girlinthesong" target="_blank" rel="noopener">Threads</a>
+      </div>
     </div>
   </div>
 
   <div class="band">
     <div class="wrap">
       <h2>Songs</h2>
-      <div class="tracks" id="tracks"></div>
+      <p class="lead">New music coming soon.</p>
+      <div class="btns"><a class="btn gold ext" href="https://open.spotify.com/artist/6JE0Kt6jrGrx7h9U7cd7um" target="_blank" rel="noopener">Listen on Spotify </a></div>
     </div>
   </div>
 
   <div class="band black">
     <div class="wrap">
       <h2>Videos</h2>
-      <div class="videos" id="videos"></div>
+      <p class="lead">Watch performances and music videos on YouTube.</p>
+      <div class="btns"><a class="btn gold ext" href="https://www.youtube.com/@aliciasaffold" target="_blank" rel="noopener">Watch on YouTube </a></div>
     </div>
   </div>
 </section>
@@ -399,7 +410,7 @@ footer .hint{color:#7fae95}
           <span class="k">Community</span>
           <h2>The Green Room Frequency</h2>
           <p class="lead">A virtual singing community for adults. You practice all week, come sing for each other, and get braver together.</p>
-          <div class="btns"><a class="btn gold ext" id="grf-link" href="#" target="_blank" rel="noopener">Visit The Green Room Frequency </a></div>
+          <div class="btns"><a class="btn gold ext" href="https://claude.ai/artifact/UmX2dZuPcjTMzmmQnMq7QA" target="_blank" rel="noopener">Visit The Green Room Frequency </a></div>
         </div>
         <ul class="facts">
           <li>Meets weekly on Zoom</li>
@@ -413,7 +424,7 @@ footer .hint{color:#7fae95}
           <span class="k">One-on-one</span>
           <h2>1:1 voice lessons</h2>
           <p class="lead">Personal time with Leesh on Zoom. Bring a song, a question, or whatever's been holding your voice back.</p>
-          <div class="btns"><a class="btn gold ext" id="lesson-link" href="#" target="_blank" rel="noopener">Book a lesson </a></div>
+          <div class="btns"><a class="btn gold ext" href="https://calendly.com/elevatehervoicestudios" target="_blank" rel="noopener">Book a lesson </a></div>
         </div>
         <ul class="facts">
           <li>Live on Zoom</li>
@@ -440,7 +451,7 @@ footer .hint{color:#7fae95}
       <p class="eyebrow">The Shop</p>
       <p class="soon-word">Coming soon</p>
       <p class="lead">Products from ElevateHER Voice Studios are on the way. Want to hear first when the doors open?</p>
-      <div class="btns"><a class="btn gold" id="shop-notify" href="#">Email me when it opens</a></div>
+      <div class="btns"><a class="btn gold" href="mailto:elevatehervoicestudios@gmail.com?subject=Shop%20updates">Email me when it opens</a></div>
     </div>
   </div>
 </section>
@@ -452,12 +463,18 @@ footer .hint{color:#7fae95}
       <p class="eyebrow">Contact</p>
       <h1 style="margin-inline:0">Let's make something.</h1>
       <p class="lead" style="margin-inline:0">Pick what you're reaching out about. Your email app will open with the subject filled in. Just add your note and hit send.</p>
+      <p class="lead" style="margin-inline:0">Or email us directly at <a href="mailto:elevatehervoicestudios@gmail.com" style="color:var(--gold2);font-weight:600;word-break:break-word">elevatehervoicestudios@gmail.com</a></p>
     </div>
   </div>
   <div class="ivory band">
     <div class="wrap">
-      <div class="topics" id="topics"></div>
-      <p class="email-line">Prefer to write it yourself? Email <a id="email-plain" href="#"></a></p>
+      <div class="topics">
+        <a class="topic" href="mailto:elevatehervoicestudios@gmail.com?subject=Collab%20inquiry&amp;body=Hi%20Leesh%2C%0A%0AI%27d%20love%20to%20collaborate.%20Here%27s%20a%20little%20about%20me%20and%20my%20idea%3A%0A%0A"><h3>Collaborations</h3><p>Artists, producers and creators who want to make something together.</p><span class="go arrow">Email about collaborations </span></a>
+        <a class="topic" href="mailto:elevatehervoicestudios@gmail.com?subject=Booking%20inquiry&amp;body=Hi%20Leesh%2C%0A%0AI%27d%20like%20to%20book%20you%20for%3A%0ADate%3A%0ALocation%20/%20online%3A%0ADetails%3A%0A%0A"><h3>Bookings</h3><p>Performances, events, workshops and appearances.</p><span class="go arrow">Email about bookings </span></a>
+        <a class="topic" href="mailto:elevatehervoicestudios@gmail.com?subject=Press%20inquiry&amp;body=Hi%20Leesh%2C%0A%0AI%27m%20reaching%20out%20from%3A%0AAbout%3A%0ADeadline%3A%0A%0A"><h3>Press</h3><p>Interviews, features, podcasts and media requests.</p><span class="go arrow">Email about press </span></a>
+        <a class="topic" href="mailto:elevatehervoicestudios@gmail.com?subject=Guest%20teacher%20inquiry&amp;body=Hi%20Leesh%2C%0A%0AI%27d%20love%20to%20guest%20teach%20in%20The%20Green%20Room%20Frequency.%20Here%27s%20what%20I%20teach%20and%20a%20link%20to%20my%20work%3A%0A%0A"><h3>Guest teachers</h3><p>Vocal coaches and teachers who want to guest in The Green Room Frequency.</p><span class="go arrow">Email about guest teachers </span></a>
+      </div>
+      <p class="email-line">Prefer to write it yourself? Email <a href="mailto:elevatehervoicestudios@gmail.com">elevatehervoicestudios@gmail.com</a></p>
     </div>
   </div>
 </section>
@@ -465,90 +482,30 @@ footer .hint{color:#7fae95}
 </main>
 
 <footer class="band">
-  <img class="logo" src="img/emblem.jpg" alt="ElevateHER Voice Studios">
+  <img class="logo" src="img/emblem.jpg" alt="ElevateHER Voice Studios logo: a red and gold lotus">
   <nav class="fnav" aria-label="Footer">
     <a href="#home">Home</a><a href="#about">About</a><a href="#music">Music</a><a href="#offerings">Offerings</a><a href="#shop">Shop</a><a href="#contact">Contact</a>
   </nav>
-  <div class="socials" id="footer-links"></div>
+  <div class="socials">
+    <!-- SOCIAL LINKS: to add an account (a new YouTube, a Green Room page...), copy one line,
+         change the name and the link. To remove one, delete its line. -->
+    <a href="https://open.spotify.com/artist/6JE0Kt6jrGrx7h9U7cd7um" target="_blank" rel="noopener">Spotify</a>
+    <a href="https://www.youtube.com/@aliciasaffold" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/elevate.hervoice" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@elevate.hervoice" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.threads.net/@the.girlinthesong" target="_blank" rel="noopener">Threads</a>
+  </div>
   <p class="hint">Home of The Green Room Frequency.</p>
-  <p>© <span id="yr"></span> ElevateHER Voice Studios</p>
+  <p><a href="mailto:elevatehervoicestudios@gmail.com" style="color:var(--gold2)">elevatehervoicestudios@gmail.com</a></p>
+  <p>© 2026 ElevateHER Voice Studios</p>
 </footer>
 
 <script>
-/* =====================================================================
-   LEESH: EASY EDITS LIVE HERE
-   Paste a link between the quotes. Anything left as "" stays hidden.
-   ===================================================================== */
-const SITE = {
-  email: "elevatehervoicestudios@gmail.com",
-
-  // Offerings
-  greenRoomFrequency: "https://claude.ai/artifact/UmX2dZuPcjTMzmmQnMq7QA",
-  lessonsBooking:     "https://calendly.com/elevatehervoicestudios/30min",
-
-  // Music & social links (leave "" until you have them)
-  spotify:    "",
-  appleMusic: "",
-  soundcloud: "",
-  youtube:    "",
-  instagram:  "",
-  tiktok:     "",
-  threads:    "https://www.threads.net/@the.girlinthesong",
-};
-
-/* Songs: add one line per song, newest first. Example:
-   { title: "Song Name", note: "Single, 2027", link: "https://open.spotify.com/...", cover: "img/song-cover.jpg" },
-   (cover is optional: put the picture in the img folder)                    */
-const SONGS = [];
-
-/* Videos: add the YouTube video ID (the part after "v=" in the link). Example:
-   { title: "Song Name (Official Video)", youtubeId: "dQw4w9WgXcQ" },          */
-const VIDEOS = [];
-/* ===================================================================== */
-
 {
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const mail = (subject, body='') => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}${body ? '&body=' + encodeURIComponent(body) : ''}`;
-
-  // offering links
-  $('grf-link').href = SITE.greenRoomFrequency;
-  $('lesson-link').href = SITE.lessonsBooking;
-
-  // social / music links
-  const names = {spotify:'Spotify',appleMusic:'Apple Music',soundcloud:'SoundCloud',youtube:'YouTube',instagram:'Instagram',tiktok:'TikTok',threads:'Threads'};
-  const linkHTML = keys => keys.filter(k => SITE[k]).map(k => `<a href="${esc(SITE[k])}" target="_blank" rel="noopener">${names[k]}</a>`).join('');
-  $('music-links').innerHTML = linkHTML(['spotify','appleMusic','soundcloud','youtube']);
-  $('footer-links').innerHTML = linkHTML(Object.keys(names));
-
-  // songs
-  $('tracks').innerHTML = SONGS.length
-    ? SONGS.map(s => `<div class="track"><div class="art">${s.cover ? `<img src="${esc(s.cover)}" alt="">` : '<div class="disc"></div>'}</div><div class="meta"><h3>${esc(s.title)}</h3><p>${esc(s.note || '')}</p>${s.link ? `<p style="margin-top:8px"><a href="${esc(s.link)}" target="_blank" rel="noopener">Listen ↗</a></p>` : ''}</div></div>`).join('')
-    : [1,2,3].map(() => `<div class="track"><div class="art"><div class="disc"></div></div><div class="meta"><span class="pill">Coming soon</span><h3 style="margin-top:10px">New music from Leesh</h3><p>Songs will appear here when they're released.</p></div></div>`).join('');
-
-  // videos
-  $('videos').innerHTML = VIDEOS.length
-    ? VIDEOS.map(v => `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}" title="${esc(v.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`).join('')
-    : [1,2].map(() => `<div class="video"><div class="play"></div><span class="pill">Coming soon</span><span>Music videos will play here.</span></div>`).join('');
-
-  // contact topics
-  const topics = [
-    ['Collaborations', 'Artists, producers and creators who want to make something together.', 'Collab inquiry', 'Hi Leesh,\n\nI\'d love to collaborate. Here\'s a little about me and my idea:\n\n'],
-    ['Bookings', 'Performances, events, workshops and appearances.', 'Booking inquiry', 'Hi Leesh,\n\nI\'d like to book you for:\nDate:\nLocation / online:\nDetails:\n\n'],
-    ['Press', 'Interviews, features, podcasts and media requests.', 'Press inquiry', 'Hi Leesh,\n\nI\'m reaching out from:\nAbout:\nDeadline:\n\n'],
-    ['Guest teachers', 'Vocal coaches and teachers who want to guest in The Green Room Frequency.', 'Guest teacher inquiry', 'Hi Leesh,\n\nI\'d love to guest teach in The Green Room Frequency. Here\'s what I teach and a link to my work:\n\n'],
-  ];
-  $('topics').innerHTML = topics.map(([h, p, subj, body]) => `<a class="topic" href="${mail(subj, body)}"><h3>${h}</h3><p>${p}</p><span class="go arrow">Email about ${h.toLowerCase()} </span></a>`).join('');
-  $('email-plain').href = 'mailto:' + SITE.email;
-  $('email-plain').textContent = SITE.email;
-  $('shop-notify').href = mail('Tell me when the Shop opens', 'Hi Leesh,\n\nPlease let me know when the ElevateHER Voice Studios shop opens.\n');
-  $('yr').textContent = new Date().getFullYear();
-
-  // mobile menu
-  const nav = $('nav'), menu = $('menu');
+  const nav = document.getElementById('nav'), menu = document.getElementById('menu');
   menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
 
-  // page routing by #hash
+  // show one page at a time, chosen by the #name in the address
   const pages = [...document.querySelectorAll('main>section[data-page]')];
   const navLinks = [...nav.querySelectorAll('a')];
   function show() {
