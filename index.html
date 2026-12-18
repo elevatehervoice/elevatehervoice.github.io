@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ElevateHER Voice Studios</title>
+<meta name="description" content="ElevateHER Voice Studios is the creative home of singer Leesh: her music and videos, The Green Room Frequency singing community, 1:1 voice lessons, and what comes next.">
+<meta property="og:title" content="ElevateHER Voice Studios">
+<meta property="og:description" content="Bringing people back to their own voice through music, community and creative work.">
+<meta property="og:image" content="img/emblem.jpg">
+<meta name="theme-color" content="#0c000a">
+<link rel="icon" href="img/lotus.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  /* pulled from the lotus logo */
+  --black:#0c000a;            /* logo background */
+  --plum:#2b0c2b;--plum2:#3b1240;--plum3:#4e1a52;
+  --wine:#78191f;--red:#a8232f; /* petal red, "HER" red */
+  --gold:#e0b062;--gold2:#efdc97;
+  --ivory:#f7f0e3;--ivory2:#ece2cf;
+  --forest:#1f4a37;            /* just a hint, for GRF */
+  --ink:#f7f0e3;--ink-dark:#24101f;--muted:#d4c4cc;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plum);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0 0 .5em;color:var(--ivory)}
+h1{font-size:clamp(36px,7vw,62px)}
+h2{font-size:clamp(29px,5vw,46px)}
+h3{font-size:clamp(21px,2.6vw,25px);line-height:1.2}
+p{margin:0 0 1em;max-width:64ch}
+em{font-family:var(--serif);font-style:italic}
+.band{padding-block:clamp(52px,8vw,104px);padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin-inline:auto}
+.narrow{max-width:820px}
+.center{text-align:center}.center p{margin-inline:auto}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.center .eyebrow::after{content:"";width:22px;height:1px;background:currentColor}
+
+/* surfaces */
+.ivory{background:var(--ivory);color:var(--ink-dark)}
+.ivory h2,.ivory h3{color:var(--plum2)}
+.ivory .lead{color:#5b4553}
+.ivory .eyebrow{color:var(--wine)}
+.black{background:var(--black)}
+.plum2{background:var(--plum2)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:14px 26px;border-radius:999px;font:600 17px/1.2 var(--sans);text-decoration:none;border:2px solid var(--gold);transition:background .2s,color .2s,border-color .2s;cursor:pointer}
+.btn.gold{background:var(--gold);color:#1e0d17}
+.btn.gold:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn.line{color:var(--ivory);background:transparent}
+.btn.line:hover{background:rgba(224,176,98,.14)}
+.ivory .btn.line{color:var(--plum2);border-color:var(--plum2)}
+.ivory .btn.line:hover{background:rgba(59,18,64,.08)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.arrow::after{content:"→";font-weight:500}
+.ext::after{content:"↗";font-weight:500}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(12,0,10,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(224,176,98,.25)}
+.bar{display:flex;align-items:center;gap:14px;max-width:1240px;margin-inline:auto;padding:8px max(4vw,16px);min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:58px;height:auto}
+.brand span{font:600 17px/1.05 var(--serif);color:var(--ivory)}
+.brand span b{color:#d24a55;font-weight:600}
+.brand small{display:block;font:600 11px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+#nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+#nav a{text-decoration:none;padding:10px 13px;border-radius:999px;font-weight:500;color:var(--muted);white-space:nowrap}
+#nav a:hover,#nav a[aria-current=page]{color:var(--ivory);background:rgba(247,240,227,.08)}
+#nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--gold)}
+.menu{display:none;margin-left:auto;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(224,176,98,.6);background:transparent;color:var(--ivory);font:600 16px var(--sans)}
+.menu i{display:block;width:16px;height:2px;background:var(--gold);box-shadow:0 -5px 0 var(--gold),0 5px 0 var(--gold)}
+@media(max-width:860px){
+  .menu{display:inline-flex}
+  #nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--black);border-bottom:1px solid rgba(224,176,98,.3);padding:8px max(4vw,16px) 16px}
+  #nav.open{display:flex}
+  #nav a{padding:14px 12px;font-size:18px;border-radius:12px}
+  #nav a[aria-current=page]{box-shadow:inset 3px 0 0 var(--gold)}
+  .brand img{width:46px}
+  .brand span{font-size:16px}
+}
+
+/* routing */
+main>section[data-page]{display:none}
+main>section[data-page].on{display:block}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(ellipse 80% 60% at 50% 110%,rgba(120,25,31,.35),transparent 70%),
+  linear-gradient(180deg,var(--black) 0,var(--black) min(460px,45%),var(--plum) 100%)}
+.hero-logo{width:min(640px,100%);margin:0 auto 10px;
+  -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+.hero h1{font-size:clamp(32px,6vw,54px);max-width:20ch;margin-inline:auto}
+.hero .lead{margin-inline:auto;max-width:56ch}
+.hero .btns{justify-content:center}
+
+/* mission */
+.mission{position:relative}
+.mission blockquote{margin:0 auto;max-width:900px;font:400 clamp(22px,3.3vw,34px)/1.42 var(--serif);color:var(--plum2);text-wrap:pretty}
+.mission blockquote strong{font-weight:600;color:var(--wine)}
+.mission .sig{display:block;margin-top:24px;font:600 14px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
+.lotus-mark{width:56px;height:56px;margin:0 auto 18px;border-radius:50%;overflow:hidden;background:var(--black);box-shadow:0 0 0 2px var(--gold)}
+.lotus-mark img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.9)}
+
+/* rooms grid */
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+@media(max-width:720px){.rooms{grid-template-columns:1fr}}
+.room{position:relative;display:flex;flex-direction:column;gap:4px;padding:clamp(24px,3vw,34px);border-radius:22px;background:var(--plum2);text-decoration:none;border:1px solid rgba(224,176,98,.22);transition:transform .2s,border-color .2s}
+.room:hover{border-color:var(--gold);transform:translateY(-2px)}
+.room .k{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.room p{color:var(--muted);margin:0 0 14px}
+.room .go{margin-top:auto;font-weight:600;color:var(--gold2)}
+.room.grf{background:linear-gradient(150deg,#163527,#12261d);border-color:rgba(224,176,98,.3)}
+.room.grf .k{color:#9fd0b5}
+.room.red{background:linear-gradient(150deg,#4a1220,#2e0b17)}
+.room.soon{background:transparent;border-style:dashed}
+
+/* split + portrait */
+.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,6vw,80px);align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.portrait{position:relative;border-radius:200px 200px 24px 24px;overflow:hidden;box-shadow:0 28px 60px rgba(0,0,0,.5),0 0 0 2px rgba(224,176,98,.5)}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+@media(max-width:820px){.portrait{max-width:360px;width:100%;margin-inline:auto}}
+.callout{border-left:3px solid var(--red);padding:4px 0 4px 20px;margin:26px 0;font:500 italic clamp(20px,2.4vw,24px)/1.38 var(--serif);color:var(--ivory)}
+.ivory .callout{color:var(--plum2)}
+.influences{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px;padding:0;list-style:none}
+.influences li{padding:7px 14px;border-radius:999px;border:1px solid rgba(224,176,98,.45);color:var(--gold2);font-size:15px}
+.threads{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:var(--gold2);padding:10px 0;min-height:44px}
+.threads svg{width:22px;height:22px;fill:currentColor}
+.threads:hover{text-decoration:underline}
+
+/* music */
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+@media(max-width:820px){.tracks{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tracks{grid-template-columns:1fr}}
+.track{border-radius:18px;overflow:hidden;background:var(--plum2);border:1px solid rgba(224,176,98,.2)}
+.track .art{aspect-ratio:1;background:radial-gradient(circle at 50% 45%,rgba(224,176,98,.25),transparent 55%),linear-gradient(160deg,var(--plum3),var(--black));display:flex;align-items:center;justify-content:center}
+.track .art img{width:100%;height:100%;object-fit:cover}
+.disc{width:46%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#140611 0 2px,#1f0a1b 2px 4px);box-shadow:0 0 0 2px rgba(224,176,98,.5),0 10px 30px rgba(0,0,0,.5);position:relative}
+.disc::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--red);box-shadow:inset 0 0 0 4px var(--wine)}
+.track .meta{padding:16px 18px 18px}
+.track h3{font-size:20px;margin:0 0 4px}
+.track p{margin:0;color:var(--muted);font-size:15px}
+.track a{color:var(--gold2);font-weight:600;text-decoration:none}
+.track a:hover{text-decoration:underline}
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+@media(max-width:720px){.videos{grid-template-columns:1fr}}
+.video{border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(160deg,var(--plum2),var(--black));border:1px solid rgba(224,176,98,.25);position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--muted);text-align:center;padding:16px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center}
+.play::after{content:"";border-left:18px solid var(--gold);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.pill{display:inline-block;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:rgba(168,35,47,.25);color:#f1b5ba;padding:7px 12px;border-radius:999px}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.socials:empty{display:none}
+.socials a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid rgba(224,176,98,.55);text-decoration:none;font-weight:600;color:var(--ivory)}
+.socials a:hover{background:rgba(224,176,98,.14)}
+
+/* offerings */
+.offer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,60px);align-items:center;border-radius:28px;padding:clamp(26px,5vw,56px);margin-top:22px}
+@media(max-width:820px){.offer{grid-template-columns:1fr}}
+.offer.grf{background:radial-gradient(ellipse 70% 90% at 100% 0%,rgba(224,176,98,.14),transparent 60%),linear-gradient(150deg,#173a2c,#0f241b);border:1px solid rgba(224,176,98,.3)}
+.offer.lessons{background:var(--ivory);color:var(--ink-dark)}
+.offer.lessons h2{color:var(--plum2)}
+.offer.lessons .lead{color:#5b4553}
+.offer .facts{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.offer .facts li{padding:12px 0 12px 28px;position:relative;border-bottom:1px solid rgba(247,240,227,.15)}
+.offer .facts li::before{content:"";position:absolute;left:2px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(224,176,98,.7)}
+.offer.lessons .facts li{border-color:rgba(59,18,64,.15)}
+.offer.lessons .facts li::before{background:var(--red);box-shadow:none}
+.offer .k{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#9fd0b5;margin-bottom:14px;display:block}
+.offer.lessons .k{color:var(--wine)}
+.offer.lessons .btn.gold{background:var(--plum2);border-color:var(--plum2);color:var(--ivory)}
+.offer.lessons .btn.gold:hover{background:var(--plum3);border-color:var(--plum3)}
+
+/* shop */
+.soon-wrap{min-height:62vh;display:flex;align-items:center}
+.soon-word{font:italic 500 clamp(56px,13vw,140px)/1 var(--serif);color:var(--gold2);margin:0 0 18px;text-shadow:0 0 40px rgba(224,176,98,.35)}
+
+/* contact */
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+@media(max-width:680px){.topics{grid-template-columns:1fr}}
+.topic{display:flex;flex-direction:column;gap:2px;padding:24px 24px 22px;border-radius:20px;background:#fff9ef;border:1px solid rgba(59,18,64,.14);text-decoration:none;color:var(--ink-dark);transition:border-color .2s,transform .2s,box-shadow .2s}
+.topic:hover{border-color:var(--wine);transform:translateY(-2px);box-shadow:0 12px 28px rgba(59,18,64,.12)}
+.topic h3{margin:0 0 4px}
+.topic p{margin:0 0 12px;color:#5b4553}
+.topic .go{margin-top:auto;font-weight:600;color:var(--wine)}
+.email-line{margin-top:30px;font-size:17px;color:#5b4553}
+.email-line a{color:var(--wine);font-weight:600;word-break:break-word}
+
+/* closing band */
+.cta{text-align:center;background:radial-gradient(ellipse 70% 100% at 50% 100%,rgba(168,35,47,.35),transparent 70%),var(--plum2)}
+.cta .btns{justify-content:center}
+.cta p{margin-inline:auto}
+
+footer{background:var(--black);text-align:center;border-top:1px solid rgba(224,176,98,.22)}
+footer .logo{width:min(360px,82%);margin:0 auto 14px;-webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 60%,transparent 100%)}
+footer .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;margin:0 0 10px}
+footer .fnav a{text-decoration:none;color:var(--muted);padding:10px 12px;border-radius:999px}
+footer .fnav a:hover{color:var(--ivory);background:rgba(247,240,227,.08)}
+footer .socials{justify-content:center;margin:6px 0 18px}
+footer p{margin:6px auto;color:var(--muted);font-size:15px}
+footer .hint{color:#7fae95}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="ElevateHER Voice Studios, home">
+      <img src="img/lotus.jpg" alt="">
+      <span>Elevate<b>HER</b> Voice<small>Studios</small></span>
+    </a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav"><i></i>Menu</button>
+    <nav id="nav" aria-label="Pages">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#music">Music</a>
+      <a href="#offerings">Offerings</a>
+      <a href="#shop">Shop</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section data-page="home">
+  <div class="hero band center">
+    <div class="wrap">
+      <img class="hero-logo" src="img/emblem.jpg" alt="ElevateHER Voice Studios logo: a red and gold lotus">
+      <h1>A home for your voice, and for everything it makes.</h1>
+      <p class="lead">ElevateHER Voice Studios is the creative home of singer Leesh. It's where her music, her singing community, her voice lessons, and everything still to come all live together.</p>
+      <div class="btns">
+        <a class="btn gold" href="#offerings">Sing with us</a>
+        <a class="btn line" href="#music">Hear the music</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ivory band mission center">
+    <div class="wrap">
+      <div class="lotus-mark"><img src="img/lotus.jpg" alt=""></div>
+      <p class="eyebrow">Our mission</p>
+      <blockquote>
+        <strong>ElevateHER Voice Studios exists to bring people back to their own voice.</strong> Through music, community and creative work, we make space for singing as healing, for the joy of it, not the pressure. Everything we make, from classes to songs to what comes next, is about showing up as you are, giving what you've got, and knowing there's always room to grow.
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <p class="eyebrow">Under one roof</p>
+      <h2>What lives here</h2>
+      <div class="rooms">
+        <a class="room red" href="#music">
+          <span class="k">Music</span>
+          <h3>Songs &amp; videos by Leesh</h3>
+          <p>R&amp;B soul about love, losing yourself, and finding your way back.</p>
+          <span class="go arrow">Listen </span>
+        </a>
+        <a class="room grf" href="#offerings">
+          <span class="k">Community</span>
+          <h3>The Green Room Frequency</h3>
+          <p>A weekly singing community on Zoom for grown folks who want to sing in front of people and grow.</p>
+          <span class="go arrow">Learn more </span>
+        </a>
+        <a class="room" href="#offerings">
+          <span class="k">Lessons</span>
+          <h3>1:1 voice lessons</h3>
+          <p>Personal time with Leesh on Zoom, just you and your voice.</p>
+          <span class="go arrow">See lessons </span>
+        </a>
+        <a class="room soon" href="#shop">
+          <span class="k">Coming soon</span>
+          <h3>The Shop</h3>
+          <p>Products are on the way.</p>
+          <span class="go arrow">Take a peek </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band black">
+    <div class="wrap split">
+      <div class="portrait"><img src="img/leesh.jpg" alt="Portrait of Leesh"></div>
+      <div>
+        <p class="eyebrow">Meet the founder</p>
+        <h2>Hi, I'm Leesh.</h2>
+        <p class="lead">I'm a singer, a songwriter, and the founder of this studio. I make R&amp;B soul with the kind of honesty you'd only share with a close friend, and I build rooms where other people can find their voice again too.</p>
+        <div class="btns"><a class="btn line arrow" href="#about">My story </a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section data-page="about">
+  <div class="hero band">
+    <div class="wrap split">
+      <div class="portrait"><img src="img/leesh.jpg" alt="Portrait of Leesh"></div>
+      <div>
+        <p class="eyebrow">About</p>
+        <h1>Leesh</h1>
+        <p class="lead">Artist. Founder. A woman who found her way back to her own voice, and built a home for others to do the same.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap narrow">
+      <p class="eyebrow">The artist</p>
+      <h2>R&amp;B soul, said plainly.</h2>
+      <p class="lead">I release music as Leesh. My sound is R&amp;B soul: short, breathing lines and the kind of honesty you'd only say to a close friend.</p>
+      <p>My songs are how I process. They're about love, about losing myself, and about finding my way back. I grew up on women who sang with confidence and feeling, and you'll hear them in everything I make.</p>
+      <ul class="influences" aria-label="Influences">
+        <li>Aaliyah</li><li>Janet Jackson</li><li>Destiny's Child</li><li>TLC</li>
+      </ul>
+      <div class="btns"><a class="btn gold arrow" href="#music">Hear the music </a></div>
+    </div>
+  </div>
+
+  <div class="ivory band">
+    <div class="wrap narrow">
+      <p class="eyebrow">The founder</p>
+      <h2>Why the Studios exists</h2>
+      <p>As a teen I trained in artist development programs, practicing all week to perform on Saturday. I wasn't always the strongest voice in the room, but people felt it when I sang.</p>
+      <p>Then life happened, and I stepped away from singing for years. Today I'm a mom of three with a day job, and I sing anyway, because music is how I heal.</p>
+      <p>Coming back to my own voice changed me. ElevateHER Voice Studios is the home I built so that coming back is possible for other people too: through my music, through The Green Room Frequency, through one-on-one lessons, and through whatever we make next.</p>
+      <p class="callout">Show up as you are. Give what you've got. There's always room to grow.</p>
+      <a class="threads" href="https://www.threads.net/@the.girlinthesong" target="_blank" rel="noopener" style="color:var(--wine)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 22h-.01c-3 0-5.3-1-6.86-2.96C3.950 17.3 3.24 14.87 3.2 12v-.02c.03-2.88.74-5.3 2.13-7.03C6.9 2.98 9.2 2 12.2 2h.01c2.3.02 4.220.6 5.7 1.75 1.4 1.08 2.38 2.62 2.92 4.57l-1.72.48c-.93-3.3-3.28-4.99-6.98-5.01-2.44.02-4.29.79-5.49 2.28-1.12 1.4-1.7 3.42-1.73 6 .02 2.6.6 4.61 1.73 6 1.2 1.5 3.05 2.27 5.49 2.28 2.2-.01 3.66-.53 4.87-1.72 1.38-1.36 1.36-3.03.92-4.05-.26-.6-.73-1.1-1.37-1.48-.16 1.14-.52 2.06-1.080 2.75-.75.93-1.81 1.44-3.15 1.51-1.02.06-2-.18-2.76-.68-.9-.6-1.42-1.5-1.48-2.55-.06-1.02.35-1.96 1.14-2.64.76-.65 1.82-1.02 3.07-1.1.92-.05 1.78-.01 2.57.12-.1-.6-.31-1.08-.62-1.42-.43-.5-1.1-.75-1.98-.75h-.03c-.7 0-1.66.2-2.27 1.11L8.06 8.6c.82-1.22 2.16-1.9 3.77-1.9h.04c2.7.02 4.3 1.67 4.46 4.55.09.04.18.08.27.13 1.27.6 2.2 1.5 2.69 2.62.68 1.55.74 4.08-1.32 6.1-1.58 1.54-3.49 2.24-6.2 2.26z"/></svg>
+        Follow me on Threads: @the.girlinthesong
+      </a>
+    </div>
+  </div>
+
+  <div class="band cta">
+    <div class="wrap">
+      <h2>Want to work together?</h2>
+      <p class="lead">Collabs, bookings, press and guest teaching are all welcome.</p>
+      <div class="btns"><a class="btn gold" href="#contact">Get in touch</a><a class="btn line" href="#offerings">Sing with me</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MUSIC ================= -->
+<section data-page="music">
+  <div class="hero band">
+    <div class="wrap">
+      <p class="eyebrow">Music</p>
+      <h1 style="margin-inline:0">Songs by Leesh</h1>
+      <p class="lead" style="margin-inline:0">R&amp;B soul about love, losing yourself, and finding your way back. New music is on the way.</p>
+      <div class="socials" id="music-links"></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>Songs</h2>
+      <div class="tracks" id="tracks"></div>
+    </div>
+  </div>
+
+  <div class="band black">
+    <div class="wrap">
+      <h2>Videos</h2>
+      <div class="videos" id="videos"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OFFERINGS ================= -->
+<section data-page="offerings">
+  <div class="hero band">
+    <div class="wrap">
+      <p class="eyebrow">Offerings</p>
+      <h1 style="margin-inline:0">Ways to sing with us</h1>
+      <p class="lead" style="margin-inline:0">You can join a room full of singers, or take one-on-one time just for you. Each one has its own home, so the buttons below take you there.</p>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="offer grf" id="grf">
+        <div>
+          <span class="k">Community</span>
+          <h2>The Green Room Frequency</h2>
+          <p class="lead">A virtual singing community for adults. You practice all week, come sing for each other, and get braver together.</p>
+          <div class="btns"><a class="btn gold ext" id="grf-link" href="#" target="_blank" rel="noopener">Visit The Green Room Frequency </a></div>
+        </div>
+        <ul class="facts">
+          <li>Meets weekly on Zoom</li>
+          <li>Small groups, so you'll be heard</li>
+          <li>All levels welcome. Mindset matters more than skill</li>
+        </ul>
+      </div>
+
+      <div class="offer lessons" id="lessons">
+        <div>
+          <span class="k">One-on-one</span>
+          <h2>1:1 voice lessons</h2>
+          <p class="lead">Personal time with Leesh on Zoom. Bring a song, a question, or whatever's been holding your voice back.</p>
+          <div class="btns"><a class="btn gold ext" id="lesson-link" href="#" target="_blank" rel="noopener">Book a lesson </a></div>
+        </div>
+        <ul class="facts">
+          <li>Live on Zoom</li>
+          <li>Booked online, at a time that suits you</li>
+          <li>Open to anyone, in the community or not</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="band cta">
+    <div class="wrap">
+      <h2>Teach with us?</h2>
+      <p class="lead">We bring guest teachers into The Green Room Frequency. If that's you, we'd love to hear from you.</p>
+      <div class="btns"><a class="btn line arrow" href="#contact">Reach out </a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section data-page="shop">
+  <div class="hero band center soon-wrap">
+    <div class="wrap">
+      <p class="eyebrow">The Shop</p>
+      <p class="soon-word">Coming soon</p>
+      <p class="lead">Products from ElevateHER Voice Studios are on the way. Want to hear first when the doors open?</p>
+      <div class="btns"><a class="btn gold" id="shop-notify" href="#">Email me when it opens</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section data-page="contact">
+  <div class="hero band">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 style="margin-inline:0">Let's make something.</h1>
+      <p class="lead" style="margin-inline:0">Pick what you're reaching out about. Your email app will open with the subject filled in. Just add your note and hit send.</p>
+    </div>
+  </div>
+  <div class="ivory band">
+    <div class="wrap">
+      <div class="topics" id="topics"></div>
+      <p class="email-line">Prefer to write it yourself? Email <a id="email-plain" href="#"></a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <img class="logo" src="img/emblem.jpg" alt="ElevateHER Voice Studios">
+  <nav class="fnav" aria-label="Footer">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#music">Music</a><a href="#offerings">Offerings</a><a href="#shop">Shop</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="socials" id="footer-links"></div>
+  <p class="hint">Home of The Green Room Frequency.</p>
+  <p>© <span id="yr"></span> ElevateHER Voice Studios</p>
+</footer>
+
+<script>
+/* =====================================================================
+   LEESH: EASY EDITS LIVE HERE
+   Paste a link between the quotes. Anything left as "" stays hidden.
+   ===================================================================== */
+const SITE = {
+  email: "elevatehervoicestudios@gmail.com",
+
+  // Offerings
+  greenRoomFrequency: "https://claude.ai/artifact/UmX2dZuPcjTMzmmQnMq7QA",
+  lessonsBooking:     "https://calendly.com/elevatehervoicestudios/30min",
+
+  // Music & social links (leave "" until you have them)
+  spotify:    "",
+  appleMusic: "",
+  soundcloud: "",
+  youtube:    "",
+  instagram:  "",
+  tiktok:     "",
+  threads:    "https://www.threads.net/@the.girlinthesong",
+};
+
+/* Songs: add one line per song, newest first. Example:
+   { title: "Song Name", note: "Single, 2027", link: "https://open.spotify.com/...", cover: "img/song-cover.jpg" },
+   (cover is optional: put the picture in the img folder)                    */
+const SONGS = [];
+
+/* Videos: add the YouTube video ID (the part after "v=" in the link). Example:
+   { title: "Song Name (Official Video)", youtubeId: "dQw4w9WgXcQ" },          */
+const VIDEOS = [];
+/* ===================================================================== */
+
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const mail = (subject, body='') => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}${body ? '&body=' + encodeURIComponent(body) : ''}`;
+
+  // offering links
+  $('grf-link').href = SITE.greenRoomFrequency;
+  $('lesson-link').href = SITE.lessonsBooking;
+
+  // social / music links
+  const names = {spotify:'Spotify',appleMusic:'Apple Music',soundcloud:'SoundCloud',youtube:'YouTube',instagram:'Instagram',tiktok:'TikTok',threads:'Threads'};
+  const linkHTML = keys => keys.filter(k => SITE[k]).map(k => `<a href="${esc(SITE[k])}" target="_blank" rel="noopener">${names[k]}</a>`).join('');
+  $('music-links').innerHTML = linkHTML(['spotify','appleMusic','soundcloud','youtube']);
+  $('footer-links').innerHTML = linkHTML(Object.keys(names));
+
+  // songs
+  $('tracks').innerHTML = SONGS.length
+    ? SONGS.map(s => `<div class="track"><div class="art">${s.cover ? `<img src="${esc(s.cover)}" alt="">` : '<div class="disc"></div>'}</div><div class="meta"><h3>${esc(s.title)}</h3><p>${esc(s.note || '')}</p>${s.link ? `<p style="margin-top:8px"><a href="${esc(s.link)}" target="_blank" rel="noopener">Listen ↗</a></p>` : ''}</div></div>`).join('')
+    : [1,2,3].map(() => `<div class="track"><div class="art"><div class="disc"></div></div><div class="meta"><span class="pill">Coming soon</span><h3 style="margin-top:10px">New music from Leesh</h3><p>Songs will appear here when they're released.</p></div></div>`).join('');
+
+  // videos
+  $('videos').innerHTML = VIDEOS.length
+    ? VIDEOS.map(v => `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}" title="${esc(v.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`).join('')
+    : [1,2].map(() => `<div class="video"><div class="play"></div><span class="pill">Coming soon</span><span>Music videos will play here.</span></div>`).join('');
+
+  // contact topics
+  const topics = [
+    ['Collaborations', 'Artists, producers and creators who want to make something together.', 'Collab inquiry', 'Hi Leesh,\n\nI\'d love to collaborate. Here\'s a little about me and my idea:\n\n'],
+    ['Bookings', 'Performances, events, workshops and appearances.', 'Booking inquiry', 'Hi Leesh,\n\nI\'d like to book you for:\nDate:\nLocation / online:\nDetails:\n\n'],
+    ['Press', 'Interviews, features, podcasts and media requests.', 'Press inquiry', 'Hi Leesh,\n\nI\'m reaching out from:\nAbout:\nDeadline:\n\n'],
+    ['Guest teachers', 'Vocal coaches and teachers who want to guest in The Green Room Frequency.', 'Guest teacher inquiry', 'Hi Leesh,\n\nI\'d love to guest teach in The Green Room Frequency. Here\'s what I teach and a link to my work:\n\n'],
+  ];
+  $('topics').innerHTML = topics.map(([h, p, subj, body]) => `<a class="topic" href="${mail(subj, body)}"><h3>${h}</h3><p>${p}</p><span class="go arrow">Email about ${h.toLowerCase()} </span></a>`).join('');
+  $('email-plain').href = 'mailto:' + SITE.email;
+  $('email-plain').textContent = SITE.email;
+  $('shop-notify').href = mail('Tell me when the Shop opens', 'Hi Leesh,\n\nPlease let me know when the ElevateHER Voice Studios shop opens.\n');
+  $('yr').textContent = new Date().getFullYear();
+
+  // mobile menu
+  const nav = $('nav'), menu = $('menu');
+  menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
+
+  // page routing by #hash
+  const pages = [...document.querySelectorAll('main>section[data-page]')];
+  const navLinks = [...nav.querySelectorAll('a')];
+  function show() {
+    const id = location.hash.slice(1);
+    let page = pages.find(p => p.dataset.page === id), anchor = null;
+    if (!page && id) { anchor = document.getElementById(id); page = anchor && anchor.closest('section[data-page]'); }
+    if (!page) page = pages[0];
+    pages.forEach(p => p.classList.toggle('on', p === page));
+    navLinks.forEach(a => a.getAttribute('href') === '#' + page.dataset.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
+    if (anchor) anchor.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>
